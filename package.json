@@ -1,0 +1,126 @@
+{
+  "name": "assoun",
+  "displayName": "ASSOUN",
+  "description": "A lightweight VS Code extension that helps Flutter developers quickly search, preview, and install pub.dev dependencies without leaving the editor. Easily add packages to pubspec.yaml, manage versions, and streamline your workflow with one-click integration.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.106.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "flutter",
+    "dart",
+    "packages",
+    "pub.dev",
+    "dependencies"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/pubspec.yaml",
+    "onLanguage:dart"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "assoun.searchPackages",
+        "title": "ASSOUN: Search Flutter Packages",
+        "icon": "$(search)"
+      },
+      {
+        "command": "assoun.addPackage",
+        "title": "ASSOUN: Add Package to pubspec.yaml"
+      },
+      {
+        "command": "assoun.removePackage",
+        "title": "ASSOUN: Remove Package"
+      },
+      {
+        "command": "assoun.refreshPackages",
+        "title": "ASSOUN: Refresh Package List",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "assoun.runPubGet",
+        "title": "ASSOUN: Run Flutter Pub Get"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "assoun-packages",
+          "title": "Flutter Packages",
+          "icon": "$(package)"
+        }
+      ]
+    },
+    "views": {
+      "assoun-packages": [
+        {
+          "id": "assounPackagesExplorer",
+          "name": "Installed Packages"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "assoun.refreshPackages",
+          "when": "view == assounPackagesExplorer",
+          "group": "navigation"
+        },
+        {
+          "command": "assoun.searchPackages",
+          "when": "view == assounPackagesExplorer",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "assoun.searchPackages",
+          "when": "workspaceFolderCount > 0"
+        },
+        {
+          "command": "assoun.addPackage",
+          "when": "workspaceFolderCount > 0"
+        },
+        {
+          "command": "assoun.runPubGet",
+          "when": "workspaceFolderCount > 0"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/semver": "^7.7.1",
+    "@types/vscode": "^1.106.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.1",
+    "ts-loader": "^9.5.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.3",
+    "webpack": "^5.102.1",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "semver": "^7.7.3",
+    "yaml": "^2.8.1"
+  }
+}

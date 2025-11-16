@@ -2,7 +2,7 @@
 
 export interface PubDevPackage {
   package: string;
-  latest: {
+  latest?: {
     version: string;
     pubspec: {
       name: string;
@@ -16,8 +16,14 @@ export interface PubDevPackage {
   };
 }
 
+export interface PubDevSearchItem {
+  package: string;
+  version?: string;
+  description?: string;
+}
+
 export interface PackageSearchResult {
-  packages: PubDevPackage[];
+  packages: PubDevSearchItem[];
   next?: string;
 }
 
@@ -28,8 +34,10 @@ export interface PackageDetails {
     pubspec: any;
     archive_url: string;
     published: string;
+    readme?: string;
   };
-  versions: string[];
+  versions: Array<{version: string} | string>;
+  url?: string;
 }
 
 export interface PackageScore {
@@ -57,4 +65,27 @@ export interface InstalledPackage {
   name: string;
   version: string;
   isDev: boolean;
+}
+
+export interface PackageUpdate {
+  name: string;
+  currentVersion: string;
+  latestVersion: string;
+  isDev: boolean;
+  score?: PackageScore | null;
+}
+
+export interface PackageDetailsViewData {
+  name: string;
+  currentVersion: string;
+  latestVersion: string | null;
+  hasUpdate: boolean;
+  isDev: boolean;
+  score: PackageScore | null;
+  description: string;
+  homepage?: string;
+  repository?: string;
+  readme?: string;
+  published?: string;
+  versions?: string[];
 }

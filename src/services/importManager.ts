@@ -217,4 +217,66 @@ export class DartImportManager {
 
     return imports;
   }
+
+  /**
+   * Remove all imports for a specific package from all Dart files in the workspace
+   * @param packageName Name of the package to remove imports for
+   * @returns Number of files modified
+   */
+  async removePackageImports(packageName: string): Promise<number> {
+    const files = await this.findFilesImportingPackage(packageName);
+    let modifiedCount = 0;
+
+    for (const file of files) {
+      const document = await vscode.workspace.openTextDocument(file);
+      const text = document.getText();
+      const lines = text.split('\n');
+      const importRegex = new RegExp(`^\\s*import\\s+['"]package:${packageName}/[^'"]*['"];?\\s*$`, 'gm');
+      
+      let modified = false;
+      const newLines = lines.filter(line => {
+        if (importRegex.test(line)) {
+          modified = true;
+          return false;
+        }
+        return true;
+      });
+
+      if (modified) {
+        const edit = new vscode.WorkspaceEdit();
+        const fullRange = new vscode.Range(
+          document.positionAt(0),
+          document.positionAt(text.length)
+        );
+        edit.replace(file, fullRange, newLines.join('\n'));
+        await vscode.workspace.applyEdit(edit);
+        await document.save();
+        modifiedCount++;
+      }
+    }
+
+    return modifiedCount;
+  }
+
+  /**
+   * Find all Dart files that import a specific package
+   * @param packageName Name of the package to search for
+   * @returns Array of file URIs
+   */
+  async findFilesImportingPackage(packageName: string): Promise<vscode.Uri[]> {
+    const dartFiles = await vscode.workspace.findFiles('**/*.dart', '**/.*');
+    const matchingFiles: vscode.Uri[] = [];
+    const importRegex = new RegExp(`import\\s+['"]package:${packageName}/`, 'i');
+
+    for (const file of dartFiles) {
+      const document = await vscode.workspace.openTextDocument(file);
+      const text = document.getText();
+      
+      if (importRegex.test(text)) {
+        matchingFiles.push(file);
+      }
+    }
+
+    return matchingFiles;
+  }
 }

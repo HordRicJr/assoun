@@ -13,7 +13,14 @@ export class PackageTreeItem extends vscode.TreeItem {
     this.tooltip = `${label} ${version}${isDev ? ' (dev)' : ''}`;
     this.description = version;
     this.contextValue = 'package';
-    this.iconPath = new vscode.ThemeIcon('package');
+    this.iconPath = new vscode.ThemeIcon('symbol-class', new vscode.ThemeColor('symbolIcon.classForeground'));
+    
+    // Add click command to show package details
+    this.command = {
+      command: 'assoun.showPackageDetails',
+      title: 'Show Package Details',
+      arguments: [this]
+    };
   }
 }
 

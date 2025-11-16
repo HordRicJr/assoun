@@ -2,14 +2,32 @@
   "name": "assoun",
   "displayName": "ASSOUN",
   "description": "A lightweight VS Code extension that helps Flutter developers quickly search, preview, and install pub.dev dependencies without leaving the editor. Easily add packages to pubspec.yaml, manage versions, and streamline your workflow with one-click integration.",
-  "version": "0.0.1",
+  "version": "1.0.1",
+  "publisher": "rodrigue-assoun",
+  "icon": "icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HordRicJr/assoun.git"
+  },
+  "bugs": {
+    "url": "https://github.com/HordRicJr/assoun/issues"
+  },
+  "homepage": "https://github.com/HordRicJr/assoun#readme",
   "engines": {
     "vscode": "^1.106.0"
   },
+  "galleryBanner": {
+    "color": "#0175C2",
+    "theme": "dark"
+  },
+  "preview": false,
+  "extensionDependencies": [],
   "categories": [
     "Programming Languages",
     "Other"
   ],
+  "qna": "marketplace",
   "keywords": [
     "flutter",
     "dart",
@@ -45,14 +63,34 @@
       {
         "command": "assoun.runPubGet",
         "title": "ASSOUN: Run Flutter Pub Get"
+      },
+      {
+        "command": "assoun.showPackageDetails",
+        "title": "ASSOUN: Show Package Details",
+        "icon": "$(info)"
+      },
+      {
+        "command": "assoun.updatePackage",
+        "title": "ASSOUN: Update Package",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "assoun.checkUpdates",
+        "title": "ASSOUN: Check for Updates",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "assoun.updateAllPackages",
+        "title": "ASSOUN: Update All Packages",
+        "icon": "$(cloud-download)"
       }
     ],
     "viewsContainers": {
       "activitybar": [
         {
           "id": "assoun-packages",
-          "title": "Flutter Packages",
-          "icon": "$(package)"
+          "title": "ASSOUN",
+          "icon": "resources/icon.svg"
         }
       ]
     },
@@ -61,6 +99,10 @@
         {
           "id": "assounPackagesExplorer",
           "name": "Installed Packages"
+        },
+        {
+          "id": "assounUpdatesExplorer",
+          "name": "Updates Available"
         }
       ]
     },
@@ -75,20 +117,58 @@
           "command": "assoun.searchPackages",
           "when": "view == assounPackagesExplorer",
           "group": "navigation"
+        },
+        {
+          "command": "assoun.checkUpdates",
+          "when": "view == assounUpdatesExplorer",
+          "group": "navigation"
+        },
+        {
+          "command": "assoun.updateAllPackages",
+          "when": "view == assounUpdatesExplorer",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "assoun.updatePackage",
+          "when": "view == assounUpdatesExplorer && viewItem == packageUpdate",
+          "group": "inline"
+        },
+        {
+          "command": "assoun.showPackageDetails",
+          "when": "view == assounPackagesExplorer && viewItem == package",
+          "group": "inline"
         }
       ],
       "commandPalette": [
         {
           "command": "assoun.searchPackages",
-          "when": "workspaceFolderCount > 0"
+          "when": "workspaceContains:**/pubspec.yaml"
         },
         {
           "command": "assoun.addPackage",
-          "when": "workspaceFolderCount > 0"
+          "when": "workspaceContains:**/pubspec.yaml"
+        },
+        {
+          "command": "assoun.removePackage",
+          "when": "workspaceContains:**/pubspec.yaml"
+        },
+        {
+          "command": "assoun.refreshPackages",
+          "when": "workspaceContains:**/pubspec.yaml"
         },
         {
           "command": "assoun.runPubGet",
-          "when": "workspaceFolderCount > 0"
+          "when": "workspaceContains:**/pubspec.yaml"
+        },
+        {
+          "command": "assoun.checkUpdates",
+          "when": "workspaceContains:**/pubspec.yaml"
+        },
+        {
+          "command": "assoun.updateAllPackages",
+          "when": "workspaceContains:**/pubspec.yaml"
         }
       ]
     }

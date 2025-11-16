@@ -1,48 +1,148 @@
-# Welcome to your VS Code Extension
+﻿# Welcome to ASSOUN - Flutter Package Manager
 
-## What's in the folder
+ Thank you for installing ASSOUN! This guide will help you get started quickly.
 
-* This folder contains all of the files necessary for your extension.
-* `package.json` - this is the manifest file in which you declare your extension and command.
-  * The sample plugin registers a command and defines its title and command name. With this information VS Code can show the command in the command palette. It doesn’t yet need to load the plugin.
-* `src/extension.ts` - this is the main file where you will provide the implementation of your command.
-  * The file exports one function, `activate`, which is called the very first time your extension is activated (in this case by executing the command). Inside the `activate` function we call `registerCommand`.
-  * We pass the function containing the implementation of the command as the second parameter to `registerCommand`.
+##  Quick Start
 
-## Setup
+### Prerequisites
 
-* install the recommended extensions (amodio.tsl-problem-matcher, ms-vscode.extension-test-runner, and dbaeumer.vscode-eslint)
+Before using ASSOUN, make sure you have:
+- **Flutter SDK** installed and accessible in your PATH
+- A **Flutter project** open in VS Code (with a `pubspec.yaml` file)
 
+### First Steps
 
-## Get up and running straight away
+1. **Open a Flutter Project**
+   - Open any Flutter project in VS Code
+   - Look for the **ASSOUN** icon in the Activity Bar (left sidebar)
 
-* Press `F5` to open a new window with your extension loaded.
-* Run your command from the command palette by pressing (`Ctrl+Shift+P` or `Cmd+Shift+P` on Mac) and typing `Hello World`.
-* Set breakpoints in your code inside `src/extension.ts` to debug your extension.
-* Find output from your extension in the debug console.
+2. **Search for Packages**
+   - Click the ASSOUN icon in the sidebar
+   - Click the  **Search** button, or
+   - Press `Ctrl+Shift+P` and type "ASSOUN: Search Flutter Packages"
 
-## Make changes
+3. **Install Your First Package**
+   - Search for a package (try "http" or "provider")
+   - Click on the package card to see details
+   - Click the  **Install** button
+   - The package is automatically added to your `pubspec.yaml`!
 
-* You can relaunch the extension from the debug toolbar after changing code in `src/extension.ts`.
-* You can also reload (`Ctrl+R` or `Cmd+R` on Mac) the VS Code window with your extension to load your changes.
+##  Features Overview
 
+###  Package Search
+- **Visual Search Interface**: Browse pub.dev packages without leaving VS Code
+- **Real-time Results**: See results as you type
+- **Package Details**: Click any package to view versions, dependencies, and statistics
+- **Copy & Install**: Quick copy buttons for YAML, CLI commands, and imports
 
-## Explore the API
+###  Installed Packages View
+- **Sidebar Integration**: View all your dependencies in one place
+- **Clear Organization**: Separate views for dependencies and dev_dependencies
+- **Quick Refresh**: Update the list with one click
 
-* You can open the full set of our API when you open the file `node_modules/@types/vscode/index.d.ts`.
+###  Update Management
+- **Update Detection**: See which packages have newer versions
+- **Bulk Updates**: Update all packages at once
+- **Version Comparison**: See current  latest version for each package
 
-## Run tests
+##  Common Tasks
 
-* Install the [Extension Test Runner](https://marketplace.visualstudio.com/items?itemName=ms-vscode.extension-test-runner)
-* Run the "watch" task via the **Tasks: Run Task** command. Make sure this is running, or tests might not be discovered.
-* Open the Testing view from the activity bar and click the Run Test" button, or use the hotkey `Ctrl/Cmd + ; A`
-* See the output of the test result in the Test Results view.
-* Make changes to `src/test/extension.test.ts` or create new test files inside the `test` folder.
-  * The provided test runner will only consider files matching the name pattern `**.test.ts`.
-  * You can create folders inside the `test` folder to structure your tests any way you want.
+### Add a Package
 
-## Go further
+**Method 1: Visual Search**
+1. Open ASSOUN sidebar
+2. Click  Search icon
+3. Type package name
+4. Click package  Install button
 
-* Reduce the extension size and improve the startup time by [bundling your extension](https://code.visualstudio.com/api/working-with-extensions/bundling-extension).
-* [Publish your extension](https://code.visualstudio.com/api/working-with-extensions/publishing-extension) on the VS Code extension marketplace.
-* Automate builds by setting up [Continuous Integration](https://code.visualstudio.com/api/working-with-extensions/continuous-integration).
+**Method 2: By Name**
+1. Press `Ctrl+Shift+P`
+2. Type "ASSOUN: Add Package"
+3. Enter package name
+4. Press Enter
+
+### Remove a Package
+
+1. Press `Ctrl+Shift+P`
+2. Type "ASSOUN: Remove Package"
+3. Select package from list
+4. Confirm removal
+
+### Check for Updates
+
+1. Open ASSOUN sidebar
+2. Go to "Updates Available" view
+3. Click  **Check for Updates**
+4. Update individual packages or all at once
+
+### View Package Details
+
+1. Click any package in the Installed Packages view
+2. Or click the ℹ icon next to a package
+3. See full information including:
+   - All available versions
+   - Dependencies
+   - Homepage and repository links
+   - Installation instructions with copy buttons
+
+##  Troubleshooting
+
+### Extension Not Working?
+
+**Check if you''re in a Flutter project:**
+- Make sure your workspace has a `pubspec.yaml` file
+- The extension only activates in Flutter/Dart projects
+
+**Can''t find Flutter?**
+- Verify Flutter is installed: Open terminal and run `flutter --version`
+- Make sure Flutter is in your system PATH
+
+**Packages not showing?**
+- Click the  Refresh icon in the Installed Packages view
+- Check that your `pubspec.yaml` syntax is correct
+
+**Network errors?**
+- ASSOUN automatically retries failed requests (3 times)
+- Check your internet connection
+- pub.dev may be temporarily unavailable
+
+##  Tips & Tricks
+
+### Keyboard Shortcuts
+
+- `Ctrl+Shift+P`  Type "ASSOUN" to see all available commands
+- Use the Command Palette for quick access to all features
+
+### Copy Installation Info
+
+From any package details page:
+- **YAML**: Copy the dependency line for `pubspec.yaml`
+- **CLI**: Copy the `flutter pub add` command
+- **Import**: Copy the Dart import statement
+
+### Stay Updated
+
+The "Updates Available" view shows:
+- Packages with newer versions
+- Score and popularity metrics
+- Quick update buttons
+
+##  Need Help?
+
+- **View README**: Right-click extension in Extensions view  "Extension Settings"
+- **Report Issues**: Visit the GitHub repository
+- **Feature Requests**: Open an issue on GitHub
+
+##  What''s Next?
+
+Now that you''re set up:
+1. Explore popular Flutter packages
+2. Keep your dependencies up to date
+3. Use the search to discover new packages
+4. Share ASSOUN with your team!
+
+---
+
+**Happy Flutter coding! **
+
+*ASSOUN makes managing Flutter packages effortless. If you find it helpful, consider giving it a  on GitHub!*

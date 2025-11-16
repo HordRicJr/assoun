@@ -278,7 +278,7 @@ MIT License - See [LICENSE](LICENSE) file for details
 
 **ASSOUN Team**
 
-- GitHub: [@assoun-dev](https://github.com/assoun-dev)
+- GitHub: [@assoun-dev](https://github.com/HordRicJr)
 
 ## 🙏 Acknowledgments
 
